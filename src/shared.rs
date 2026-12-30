@@ -471,7 +471,7 @@ impl Shared {
                 let busy = st
                     .pending
                     .values()
-                    .filter(|p| st.clients.get(&p.cid).is_some_and(&can))
+                    .filter(|p| st.clients.get(&p.cid).is_some_and(can))
                     .max_by_key(|p| p.sent)
                     .map(|p| p.cid);
                 let target = busy.or_else(|| {
